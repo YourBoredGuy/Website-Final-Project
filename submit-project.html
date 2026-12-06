@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Submit Project - Website</title>
+    <link rel="icon" type="image/png" href="Icons/dashboard.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="parent">
+ 
+    <header class="top">
+        <div class="header-left">
+            <span class="app-brand-name">Submit Project</span>
+        </div>
+        <div class="header-right">
+            
+            <span id="liveClock" class="live-clock">Loading time...</span>
+            
+            <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+            <div class="notification-wrap">
+                <button type="button" class="notification-toggle" id="notificationToggle" aria-label="Notifications" aria-expanded="false">
+                    <span aria-hidden="true">🔔</span><span class="notification-count" id="notificationCount" hidden>0</span>
+                </button>
+                <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+                    <div class="notification-heading"><strong>Notifications</strong><button type="button" id="clearNotifications">Clear all</button></div>
+                    <div id="notificationList" class="notification-list" aria-live="polite"></div>
+                    <p class="notification-empty" id="notificationEmpty">You're all caught up.</p>
+                </section>
+            </div>
+            <div class="profile-menu-wrap">
+                <button type="button" class="profile-avatar profile-menu-button" aria-label="Open profile menu" aria-expanded="false">K</button>
+                <div class="profile-menu" hidden>
+                    <div class="profile-menu-account">
+                        <div class="profile-menu-preview profile-avatar">K</div>
+                        <div class="profile-menu-account-info">
+                            <strong class="profile-menu-name">Your profile</strong>
+                            <span class="profile-menu-label">Signed in</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu-editor">
+                        <strong>Profile picture</strong>
+                        <p>Choose a JPG, PNG, or WEBP image.</p>
+                        <div class="profile-menu-actions">
+                            <label class="profile-upload-label" for="profileImageInput">Change picture</label>
+                            <input type="file" id="profileImageInput" class="profile-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                            <button type="button" class="profile-remove-picture" id="removeProfileImage">Remove</button>
+                        </div>
+                        <p class="profile-image-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="profile-logout">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <nav class="navigation">
+        <div class="nav-logo">
+            <a href="#" id="menuToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                <img src="images/Icons/hamburger.png" alt="" class="sidebar-logo">
+            </a>
+        </div>
+                <ul id="navLinks">
+            <li><a class="cbrowse" href="index.html">Browse</a></li>
+            <li><a class="cmarketplace" href="marketplace.html">Marketplace</a></li>
+            <li><a class="cprojects" href="interested.html">Favorites</a></li>
+            <li><a class="cmessages" href="messages.html">Messages</a></li>
+            <li><a class="csubmit" href="submit-project.html" aria-current="page">Submit Project</a></li>
+            <li class="nav-group">
+                <details class="nav-resources">
+                    <summary>Help &amp; Resources</summary>
+                    <ul>
+                        <li><a class="ctutorial" href="tutorial.html">Tutorial</a></li>
+                        <li><a class="csupport" href="support.html">Support</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="csettings" href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="div3">
+        <h2 class="welcome-text">Share your work</h2>
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h4>Showcase a project you have created. Fill in the details below to prepare your submission.</h4>
+            </div>
+
+            <section class="project-form-card">
+                <form id="projectForm" class="project-form">
+                    <label for="projectTitle">Project title</label>
+                    <input type="text" id="projectTitle" name="projectTitle" placeholder="Enter your project title" required>
+
+                    <label for="projectDescription">Project description</label>
+                    <textarea id="projectDescription" name="projectDescription" rows="5" placeholder="Describe what your project does..." required></textarea>
+
+                    <label for="projectCategory">Project category</label>
+                    <select id="projectCategory" name="projectCategory" required>
+                        <option value="">Choose a category</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile Application">Mobile Application</option>
+                        <option value="Desktop Application">Desktop Application</option>
+                        <option value="Game Development">Game Development</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="projectTechnologies">Technologies used</label>
+                    <input type="text" id="projectTechnologies" name="projectTechnologies" placeholder="Example: HTML, CSS, JavaScript" required>
+
+                    <label for="publishingOption">How would you like to publish your project?</label>
+                    <select id="publishingOption" name="publishingOption" required>
+                        <option value="share">Share / Display (Free)</option>
+                        <option value="sell">Sell Project</option>
+                    </select>
+
+                    <div id="sellingOptions" class="selling-options" hidden>
+                        <label for="pricingType">Pricing method</label>
+                        <select id="pricingType" name="pricingType">
+                            <option value="fixed">Fixed Price</option>
+                            <option value="auction">Auction</option>
+                            <option value="ranged">Ranged Price</option>
+                        </select>
+
+                        <div id="fixedPriceFields" class="pricing-fields">
+                            <label for="fixedPrice">Project price (PHP)</label>
+                            <input type="number" id="fixedPrice" min="1" step="0.01" placeholder="Example: 500">
+                        </div>
+
+                        <div id="auctionPriceFields" class="pricing-fields" hidden>
+                            <label for="startingPrice">Starting price (PHP)</label>
+                            <input type="number" id="startingPrice" min="1" step="0.01" placeholder="Example: 100">
+                            <label for="auctionDuration">Auction duration</label>
+                            <select id="auctionDuration">
+                                <option value="1">1 day</option>
+                                <option value="3" selected>3 days</option>
+                                <option value="5">5 days</option>
+                                <option value="7">7 days</option>
+                            </select>
+                        </div>
+
+                        <div id="rangedPriceFields" class="pricing-fields" hidden>
+                            <label for="minimumPrice">Minimum price (PHP)</label>
+                            <input type="number" id="minimumPrice" min="1" step="0.01" placeholder="Example: 500">
+                            <label for="maximumPrice">Maximum price (PHP)</label>
+                            <input type="number" id="maximumPrice" min="1" step="0.01" placeholder="Example: 1500">
+                        </div>
+                        <small class="project-help">Selling listings are demonstrations only. This website does not process payments or transfer project ownership.</small>
+                    </div>
+
+                    <label for="projectFiles">Select project files</label>
+                    <input type="file" id="projectFiles" name="projectFiles" multiple>
+                    <small class="project-help">You can select one or more files. This frontend demo records the selected file names only; it does not upload files to a server.</small>
+
+                    <label for="projectImages">Project images</label>
+                    <input type="file" id="projectImages" name="projectImages" accept="image/*" multiple>
+                    <small class="project-help">Choose images to preview them before submitting. Images are saved in this browser and shown in View Details. Use images that are each 1 MB or smaller (2 MB total maximum).</small>
+                    <div id="imagePreview" class="image-preview" aria-live="polite"></div>
+
+                    <div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-label="Project image preview" hidden>
+                        <button type="button" id="closeImageModal" class="image-modal-close" aria-label="Close image preview">&times;</button>
+                        <img id="modalImage" src="" alt="Larger project preview">
+                    </div>
+
+                    <label for="projectGithub">GitHub repository link</label>
+                    <input type="url" id="projectGithub" name="projectGithub" placeholder="https://github.com/username/project">
+
+                    <label for="projectDemo">Live demo link</label>
+                    <input type="url" id="projectDemo" name="projectDemo" placeholder="https://example.com">
+
+                    <button type="submit" class="contact-btn">Submit project</button>
+                    <p id="projectStatus" class="project-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+ 
+</div>
+<script src="script.js"></script>
+</body>
+</html>

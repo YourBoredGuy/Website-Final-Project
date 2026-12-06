@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in - Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <form id="loginForm" class="login-card">
+            <div class="login-mark">W</div>
+            <p class="login-eyebrow">WELCOME BACK</p>
+            <h1>Log in to your account</h1>
+            <p class="login-description">Continue exploring projects and connecting with creators.</p>
+            <label for="loginName">Name</label>
+            <input id="loginName" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button class="login-submit" type="submit">Log in</button>
+            <p id="loginStatus" class="login-status" aria-live="polite">Demo login: enter any name, email, and password.</p>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

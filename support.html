@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Support - Website</title>
+    <link rel="icon" type="image/png" href="images/Icons/support.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="parent">
+ 
+    <header class="top">
+        <div class="header-left">
+            <span class="app-brand-name">Support</span>
+        </div>
+        <div class="header-right">
+            
+            <span id="liveClock" class="live-clock">Loading time...</span>
+            
+            <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+            <div class="notification-wrap">
+                <button type="button" class="notification-toggle" id="notificationToggle" aria-label="Notifications" aria-expanded="false">
+                    <span aria-hidden="true">🔔</span><span class="notification-count" id="notificationCount" hidden>0</span>
+                </button>
+                <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+                    <div class="notification-heading"><strong>Notifications</strong><button type="button" id="clearNotifications">Clear all</button></div>
+                    <div id="notificationList" class="notification-list" aria-live="polite"></div>
+                    <p class="notification-empty" id="notificationEmpty">You're all caught up.</p>
+                </section>
+            </div>
+            <div class="profile-menu-wrap">
+                <button type="button" class="profile-avatar profile-menu-button" aria-label="Open profile menu" aria-expanded="false">K</button>
+                <div class="profile-menu" hidden>
+                    <div class="profile-menu-account">
+                        <div class="profile-menu-preview profile-avatar">K</div>
+                        <div class="profile-menu-account-info">
+                            <strong class="profile-menu-name">Your profile</strong>
+                            <span class="profile-menu-label">Signed in</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu-editor">
+                        <strong>Profile picture</strong>
+                        <p>Choose a JPG, PNG, or WEBP image.</p>
+                        <div class="profile-menu-actions">
+                            <label class="profile-upload-label" for="profileImageInput">Change picture</label>
+                            <input type="file" id="profileImageInput" class="profile-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                            <button type="button" class="profile-remove-picture" id="removeProfileImage">Remove</button>
+                        </div>
+                        <p class="profile-image-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="profile-logout">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <nav class="navigation">
+        <div class="nav-logo">
+            <a href="#" id="menuToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                <img src="images/Icons/hamburger.png" alt="" class="sidebar-logo">
+            </a>
+        </div>
+                <ul id="navLinks">
+            <li><a class="cbrowse" href="index.html">Browse</a></li>
+            <li><a class="cmarketplace" href="marketplace.html">Marketplace</a></li>
+            <li><a class="cprojects" href="interested.html">Favorites</a></li>
+            <li><a class="cmessages" href="messages.html">Messages</a></li>
+            <li><a class="csubmit" href="submit-project.html">Submit Project</a></li>
+            <li class="nav-group">
+                <details class="nav-resources" open>
+                    <summary>Help &amp; Resources</summary>
+                    <ul>
+                        <li><a class="ctutorial" href="tutorial.html">Tutorial</a></li>
+                        <li><a class="csupport" href="support.html" aria-current="page">Support</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="csettings" href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="div3 support-page">
+        
+        <div class="page-intro">
+            <h2 class="welcome-text">Support</h2>
+            <p>Have a question or need help? Send us a message below.</p>
+        </div>
+        <div class="dashboard-grid support-grid">
+ 
+            <section class="contact-card">
+                <h3 class="section-title">Contact us</h3>
+                <form id="supportForm" class="contact-form" action="#" method="post">
+ 
+                    <label for="name">Name</label><br>
+                    <input type="text" id="name" name="name" placeholder="Your name" required><br><br>
+ 
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required><br><br>
+ 
+                    <label for="subject">Subject</label><br>
+                    <input type="text" id="subject" name="subject" placeholder="What is this about?"><br><br>
+ 
+                    <label for="message">Message</label><br>
+                    <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Write your message here..." required></textarea>
+                    <small id="messageCount" class="message-count">0 / 500 characters</small><br><br>
+ 
+                    <button type="submit" class="contact-btn">Send message</button>
+                    <p id="supportStatus" class="support-status" aria-live="polite"></p>
+                </form>
+            </section>
+            
+            
+            <section class="contact-card saved-support-card">
+                <h3 class="section-title">Saved messages</h3>
+                <p class="support-admin-note">Use the three-dot menu on a message to reply, mark it resolved, or remove it. These actions are saved in this browser.</p>
+                <div id="supportMessageList" class="support-message-list" aria-live="polite"></div>
+            </section>
+
+            <section class="contact-card faq-card">
+                <h3 class="section-title">Frequently asked questions</h3>
+                <button type="button" class="faq-question">How do I contact a developer?</button>
+                <p class="faq-answer">Use the contact form above to send your question or concern.</p>
+                <button type="button" class="faq-question">Can I edit my submitted message?</button>
+                <p class="faq-answer">Your messages are saved in this browser using localStorage.</p>
+                <button type="button" class="faq-question">Is this website still under testing?</button>
+                <p class="faq-answer">Yes. Some sections are placeholders while the website is being developed.</p>
+            </section>
+ 
+        </div>
+    </main>
+ 
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+ 

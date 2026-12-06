@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Favorites - Website</title>
+    <link rel="icon" type="image/png" href="images/Icons/save.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="parent">
+ 
+    <header class="top">
+        <div class="header-left">
+            <span class="app-brand-name">Favorites</span>
+        </div>
+        <div class="header-right">
+            
+            <span id="liveClock" class="live-clock">Loading time...</span>
+            
+            <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+            <div class="notification-wrap">
+                <button type="button" class="notification-toggle" id="notificationToggle" aria-label="Notifications" aria-expanded="false">
+                    <span aria-hidden="true">🔔</span><span class="notification-count" id="notificationCount" hidden>0</span>
+                </button>
+                <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+                    <div class="notification-heading"><strong>Notifications</strong><button type="button" id="clearNotifications">Clear all</button></div>
+                    <div id="notificationList" class="notification-list" aria-live="polite"></div>
+                    <p class="notification-empty" id="notificationEmpty">You're all caught up.</p>
+                </section>
+            </div>
+            <div class="profile-menu-wrap">
+                <button type="button" class="profile-avatar profile-menu-button" aria-label="Open profile menu" aria-expanded="false">K</button>
+                <div class="profile-menu" hidden>
+                    <div class="profile-menu-account">
+                        <div class="profile-menu-preview profile-avatar">K</div>
+                        <div class="profile-menu-account-info">
+                            <strong class="profile-menu-name">Your profile</strong>
+                            <span class="profile-menu-label">Signed in</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu-editor">
+                        <strong>Profile picture</strong>
+                        <p>Choose a JPG, PNG, or WEBP image.</p>
+                        <div class="profile-menu-actions">
+                            <label class="profile-upload-label" for="profileImageInput">Change picture</label>
+                            <input type="file" id="profileImageInput" class="profile-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                            <button type="button" class="profile-remove-picture" id="removeProfileImage">Remove</button>
+                        </div>
+                        <p class="profile-image-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="profile-logout">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <nav class="navigation">
+        <div class="nav-logo">
+            <a href="#" id="menuToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                <img src="images/Icons/hamburger.png" alt="" class="sidebar-logo">
+            </a>
+        </div>
+                <ul id="navLinks">
+            <li><a class="cbrowse" href="index.html">Browse</a></li>
+            <li><a class="cmarketplace" href="marketplace.html">Marketplace</a></li>
+            <li><a class="cprojects" href="interested.html" aria-current="page">Favorites</a></li>
+            <li><a class="cmessages" href="messages.html">Messages</a></li>
+            <li><a class="csubmit" href="submit-project.html">Submit Project</a></li>
+            <li class="nav-group">
+                <details class="nav-resources">
+                    <summary>Help &amp; Resources</summary>
+                    <ul>
+                        <li><a class="ctutorial" href="tutorial.html">Tutorial</a></li>
+                        <li><a class="csupport" href="support.html">Support</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="csettings" href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="div3 interested-page">
+        <div class="dashboard-grid">
+            <div class="interested-intro">
+                <h2>Favorite Projects</h2>
+                <p>Your favorite projects from Browse and Marketplace, all in one place.</p>
+                <p id="interestedProjectCount" class="interested-project-count">0 favorite projects</p>
+            </div>
+
+            <div id="interestedProjectList" class="saved-project-list" aria-live="polite"></div>
+            <p id="interestedEmptyMessage" class="saved-empty-message">
+                No favorites yet. Select ☆ Save on any project to add it here.
+            </p>
+        </div>
+    </main>
+
+    <div id="projectDetailsModal" class="project-details-modal" hidden>
+        <div class="project-details-content" role="dialog" aria-modal="true" aria-labelledby="projectDetailsTitle">
+            <button type="button" id="closeProjectDetails" class="project-details-close" aria-label="Close details">&times;</button>
+            <h2 id="projectDetailsTitle">Project Details</h2>
+            <div id="projectDetailsContent"></div>
+        </div>
+    </div>
+ 
+</div>
+<script src="script.js"></script>
+</body>
+</html>

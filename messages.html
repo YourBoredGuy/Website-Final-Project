@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Messages - Website</title>
+    <link rel="icon" type="image/png" href="images/Icons/messages.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="parent">
+ 
+    <header class="top">
+        <div class="header-left">
+            <span class="app-brand-name">Messages</span>
+        </div>
+        <div class="header-right">
+            
+            <span id="liveClock" class="live-clock">Loading time...</span>
+            
+            <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+            <div class="notification-wrap">
+                <button type="button" class="notification-toggle" id="notificationToggle" aria-label="Notifications" aria-expanded="false">
+                    <span aria-hidden="true">🔔</span><span class="notification-count" id="notificationCount" hidden>0</span>
+                </button>
+                <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+                    <div class="notification-heading"><strong>Notifications</strong><button type="button" id="clearNotifications">Clear all</button></div>
+                    <div id="notificationList" class="notification-list" aria-live="polite"></div>
+                    <p class="notification-empty" id="notificationEmpty">You're all caught up.</p>
+                </section>
+            </div>
+            <div class="profile-menu-wrap">
+                <button type="button" class="profile-avatar profile-menu-button" aria-label="Open profile menu" aria-expanded="false">K</button>
+                <div class="profile-menu" hidden>
+                    <div class="profile-menu-account">
+                        <div class="profile-menu-preview profile-avatar">K</div>
+                        <div class="profile-menu-account-info">
+                            <strong class="profile-menu-name">Your profile</strong>
+                            <span class="profile-menu-label">Signed in</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu-editor">
+                        <strong>Profile picture</strong>
+                        <p>Choose a JPG, PNG, or WEBP image.</p>
+                        <div class="profile-menu-actions">
+                            <label class="profile-upload-label" for="profileImageInput">Change picture</label>
+                            <input type="file" id="profileImageInput" class="profile-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                            <button type="button" class="profile-remove-picture" id="removeProfileImage">Remove</button>
+                        </div>
+                        <p class="profile-image-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="profile-logout">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <nav class="navigation">
+        <div class="nav-logo">
+            <a href="#" id="menuToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                <img src="images/Icons/hamburger.png" alt="" class="sidebar-logo">
+            </a>
+        </div>
+                <ul id="navLinks">
+            <li><a class="cbrowse" href="index.html">Browse</a></li>
+            <li><a class="cmarketplace" href="marketplace.html">Marketplace</a></li>
+            <li><a class="cprojects" href="interested.html">Favorites</a></li>
+            <li><a class="cmessages" href="messages.html" aria-current="page">Messages</a></li>
+            <li><a class="csubmit" href="submit-project.html">Submit Project</a></li>
+            <li class="nav-group">
+                <details class="nav-resources">
+                    <summary>Help &amp; Resources</summary>
+                    <ul>
+                        <li><a class="ctutorial" href="tutorial.html">Tutorial</a></li>
+                        <li><a class="csupport" href="support.html">Support</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a class="csettings" href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="div3 messages-page">
+        <div class="dashboard-grid">
+            <div class="messages-intro">
+                <h2>Messages</h2>
+                <p>Send messages between your presentation accounts.</p>
+            </div>
+
+            <section class="mock-chat-app" aria-label="Mock messaging application">
+                <div class="mock-chat-toolbar">
+                    <div>
+                        <label for="mockActiveAccount">Viewing inbox as</label>
+                        <select id="mockActiveAccount" class="mock-account-select"></select>
+                    </div>
+                    <span class="mock-chat-demo-label">Presentation demo</span>
+                </div>
+
+                <div class="mock-chat-layout">
+                    <aside class="mock-chat-sidebar">
+                        <div class="mock-chat-sidebar-heading">
+                            <strong>Conversations</strong>
+                            <span id="mockConversationCount">0</span>
+                        </div>
+                        <div id="mockConversationList" class="mock-conversation-list"></div>
+                    </aside>
+
+                    <section class="mock-chat-window">
+                        <header class="mock-chat-header" id="mockChatHeader">
+                            <div class="mock-chat-avatar">?</div>
+                            <div>
+                                <strong>Select a conversation</strong>
+                                <span>Choose someone from your inbox</span>
+                            </div>
+                        </header>
+                        <div id="mockMessageFeed" class="mock-message-feed" aria-live="polite">
+                            <p class="mock-chat-placeholder">Select a conversation to start chatting.</p>
+                        </div>
+                        <form id="mockMessageForm" class="mock-message-form">
+                            <input id="mockMessageInput" type="text" maxlength="1000"
+                                   placeholder="Write a message..." autocomplete="off"
+                                   aria-label="Write a message" disabled>
+                            <button type="submit" id="mockSendButton" disabled>Send</button>
+                        </form>
+                        <p id="mockMessageStatus" class="mock-message-status" role="status" aria-live="polite"></p>
+                    </section>
+                </div>
+            </section>
+            <p class="mock-chat-footnote">Demo only: accounts share messages in this browser. Open this page in another tab and choose a different account to test both sides.</p>
+        </div>
+    </main>
+ 
+</div>
+<script src="script.js"></script>
+</body>
+</html>

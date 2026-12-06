@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings - Website</title>
+    <link rel="icon" type="image/png" href="images/Icons/settings.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="parent">
+    <header class="top">
+        <div class="header-left"><span class="app-brand-name">Settings</span></div>
+        <div class="header-right">
+            <span id="liveClock" class="live-clock">Loading time...</span>
+            <button type="button" id="themeToggle" class="theme-toggle">Dark mode</button>
+            <div class="notification-wrap">
+                <button type="button" class="notification-toggle" id="notificationToggle" aria-label="Notifications" aria-expanded="false">
+                    <span aria-hidden="true">🔔</span><span class="notification-count" id="notificationCount" hidden>0</span>
+                </button>
+                <section class="notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+                    <div class="notification-heading"><strong>Notifications</strong><button type="button" id="clearNotifications">Clear all</button></div>
+                    <div id="notificationList" class="notification-list" aria-live="polite"></div>
+                    <p class="notification-empty" id="notificationEmpty">You're all caught up.</p>
+                </section>
+            </div>
+            <div class="profile-menu-wrap">
+                <button type="button" class="profile-avatar profile-menu-button" aria-label="Open profile menu" aria-expanded="false">K</button>
+                <div class="profile-menu" hidden>
+                    <div class="profile-menu-account">
+                        <div class="profile-menu-preview profile-avatar">K</div>
+                        <div class="profile-menu-account-info">
+                            <strong class="profile-menu-name">Your profile</strong>
+                            <span class="profile-menu-label">Signed in</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu-editor">
+                        <strong>Profile picture</strong>
+                        <p>Choose a JPG, PNG, or WEBP image.</p>
+                        <div class="profile-menu-actions">
+                            <label class="profile-upload-label" for="profileImageInput">Change picture</label>
+                            <input type="file" id="profileImageInput" class="profile-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+                            <button type="button" class="profile-remove-picture" id="removeProfileImage">Remove</button>
+                        </div>
+                        <p class="profile-image-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="profile-logout">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="navigation">
+        <div class="nav-logo"><a href="#" id="menuToggle" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><img src="images/Icons/hamburger.png" alt="" class="sidebar-logo"></a></div>
+        <ul id="navLinks">
+            <li><a class="cbrowse" href="index.html">Browse</a></li>
+            <li><a class="cmarketplace" href="marketplace.html">Marketplace</a></li>
+            <li><a class="cprojects" href="interested.html">Favorites</a></li>
+            <li><a class="cmessages" href="messages.html">Messages</a></li>
+            <li><a class="csubmit" href="submit-project.html">Submit Project</a></li>
+            <li class="nav-group"><details class="nav-resources"><summary>Help &amp; Resources</summary><ul>
+                <li><a class="ctutorial" href="tutorial.html">Tutorial</a></li>
+                <li><a class="csupport" href="support.html">Support</a></li>
+            </ul></details></li>
+            <li><a class="csettings" href="settings.html" aria-current="page">Settings</a></li>
+        </ul>
+    </nav>
+    <main class="div3 settings-page">
+        <h2 class="welcome-text">Customize your experience</h2>
+        <div class="dashboard-grid">
+            <div class="stat-card"><h4>Adjust a few preferences for this browser. Your choices are saved locally and will remain after refreshing the page.</h4></div>
+            <section class="settings-card">
+                <h3 class="section-title">Appearance</h3>
+                <div class="setting-row"><div><strong>Theme</strong><p>Choose a light or dark appearance.</p></div><select id="settingsTheme" aria-label="Theme"><option value="light">Light mode</option><option value="dark">Dark mode</option></select></div>
+                <div class="setting-row"><div><strong>Accent color</strong><p>Change the main highlight color across the website.</p></div><select id="accentColor" aria-label="Accent color"><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option></select></div>
+                <div class="setting-row"><div><strong>Layout spacing</strong><p>Choose the spacing that feels more comfortable.</p></div><select id="layoutDensity" aria-label="Layout spacing"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+                <p id="settingsStatus" class="settings-status" role="status" aria-live="polite"></p>
+            </section>
+            <section class="settings-card">
+                <h3 class="section-title">Local data</h3>
+                <p class="settings-description">This demo stores project submissions and support messages in this browser only. These controls do not affect data stored on other devices.</p>
+                <div class="data-summary">
+                    <div><strong id="projectDataCount">0</strong><span>Saved projects</span></div>
+                    <div><strong id="supportDataCount">0</strong><span>Support messages</span></div>
+                </div>
+                <div class="setting-action"><div><strong>Clear submitted projects</strong><p>Removes saved project listings from this browser.</p></div><button type="button" class="settings-danger" id="clearProjects">Clear projects</button></div>
+                <div class="setting-action"><div><strong>Clear support messages</strong><p>Removes saved support form entries from this browser.</p></div><button type="button" class="settings-danger" id="clearSupport">Clear messages</button></div>
+                <div class="setting-action"><div><strong>Reset appearance preferences</strong><p>Restores the default theme, accent color, and spacing.</p></div><button type="button" class="settings-secondary" id="resetPreferences">Reset preferences</button></div>
+            </section>
+        </div>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
